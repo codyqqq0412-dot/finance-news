@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>財經簡報動態圖表</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#fff; --ink:#1d1d1f; --sub:#6e6e73; --line:#e8e8ed;
+    --blue:#0071e3; --red:#d70015; --green:#008a2e; --amber:#b25000; --amberbg:#fff4e5;
+    --seg:#e8e8ed; --shadow:0 4px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#a1a1a6; --line:#38383a;
+      --blue:#2997ff; --red:#ff453a; --green:#30d158; --amber:#ffb340; --amberbg:#2c2110;
+      --seg:#2c2c2e; --shadow:none; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  main{max-width:1080px;margin:0 auto;padding:28px 18px 56px}
+  .date{color:var(--blue);font-weight:700;font-size:20px;margin:0}.sec-date{color:var(--blue);font-weight:700;font-size:15px;margin:0 0 2px}details.news-item{padding:14px 2px;border-bottom:1px solid var(--line)}details.news-item summary{cursor:pointer;font-weight:700;font-size:16px}details.news-item p{color:var(--sub);font-size:15px}details.news-item a{color:var(--blue)}
+  h1{font-size:clamp(30px,6vw,44px);letter-spacing:-.02em;line-height:1.15;margin:6px 0 10px}
+  .lead{color:var(--sub);font-size:17px;margin:0 0 8px;max-width:46em}
+  .lead b{color:var(--ink)}
+  .note{color:var(--sub);font-size:13px;margin:0}
+  section{margin-top:34px}
+  h2{font-size:24px;letter-spacing:-.01em;margin:0 0 4px}
+  .sec-sub{color:var(--sub);font-size:14px;margin:0 0 14px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .kpi{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+  .kpi .label{color:var(--sub);font-size:13px;font-weight:600}
+  .kpi .val{font-size:25px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;font-weight:600;color:var(--sub)}
+  .kpi .chg{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .prev{color:var(--sub);font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .up{color:var(--red)} .down{color:var(--green)} .flat{color:var(--sub)}
+  .card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:14px}
+  .card h3{font-size:18px;margin:0}
+  .card .hint{color:var(--sub);font-size:13px;margin:2px 0 6px}
+  .seg{display:inline-flex;background:var(--seg);border-radius:980px;padding:3px;gap:2px;margin:8px 0 4px;flex-wrap:wrap}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;
+    font-weight:600;padding:7px 16px;border-radius:980px;cursor:pointer;min-height:36px}
+  .seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.14)}
+  .chart{width:100%;height:340px}
+  .chart.tall{height:380px}
+  .detail{background:var(--bg);border-radius:14px;padding:12px 16px;font-size:14.5px;margin-top:8px;min-height:48px}
+  .detail b{font-variant-numeric:tabular-nums}
+  .warn{background:var(--amberbg);border-radius:18px;padding:16px 18px;margin-top:14px;font-size:15px}
+  .warn b{color:var(--amber)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid2 .card{margin-top:0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--sub);font-size:13px;font-weight:600}
+  tr:last-child td{border-bottom:0}
+  ul.news{margin:0;padding:0;list-style:none}
+  ul.news li{padding:13px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
+  ul.news li:last-child{border-bottom:0;padding-bottom:2px}
+  ul.news li:first-child{padding-top:2px}
+  ul.news b{display:block;font-size:16px}
+  ul.news span{color:var(--sub)}
+  .sources{font-size:14px;color:var(--sub)}
+  .sources a{color:var(--blue);text-decoration:none;display:inline-block;padding:6px 0;word-break:break-all}
+  .sources li{margin:2px 0}
+  
+  .explain{background:var(--bg);border-radius:16px;padding:16px 18px;margin-top:14px;font-size:15px}
+  .explain h4{margin:0 0 8px;font-size:16px}.explain p{margin:8px 0}.explain .id{color:var(--sub);font-size:14px}
+  .listings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .listing{background:var(--bg);border-radius:16px;padding:16px}
+  .listing a{color:var(--blue);font-weight:700;font-size:17px;text-decoration:none}
+  .listing a:hover{text-decoration:underline}.listing .meta{color:var(--sub);font-size:14px;margin:6px 0}
+  .listing .price{font-weight:700}.listing p{font-size:14.5px;margin:8px 0 0}
+  .badge{display:inline-block;background:var(--seg);border-radius:980px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px}
+  @media (max-width:700px){.listings{grid-template-columns:1fr}}
+  
+  .rent-pop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .rent-pop.open{display:flex}
+  .rent-pop-card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+  .rent-pop-card h3{font-size:22px;margin:0 36px 6px 0}
+  .rent-pop-close{float:right;appearance:none;border:0;background:var(--seg);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+  .rent-pop-price{font-size:24px;font-weight:800;color:var(--blue);margin:8px 0}
+  .rent-pop-card p{font-size:15.5px;margin:9px 0}.rent-pop-card a{color:var(--blue);font-weight:700}
+  .rent-top-detail{border:2px solid var(--blue);background:var(--bg);border-radius:16px;padding:14px 16px;margin:10px 0;font-size:15px}
+  .disclaimer{color:var(--sub);font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:820px){ .kpis{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    main{padding:20px 12px 48px}
+    .kpi{padding:13px} .kpi .val{font-size:20px}
+    .chart{height:300px} .chart.tall{height:340px}
+    .card{padding:15px 13px}
+    .seg button{padding:7px 13px;font-size:13.5px}
+    th,td{padding:9px 3px;font-size:12.5px;white-space:nowrap}
+    td:first-child{white-space:normal}
+  }
+  body{overflow-x:hidden} .card{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+  <p class="date">2026年12月24日 星期四 08:00 WIB</p><p class="note">價格口徑：2026年12月23日 星期三 官方／結算價</p>
+  <h1>銅近持平，<br>鋁 3M 跌近 1%</h1>
+  <p class="lead">LME 銅現貨 <b>US$11,843／噸（−0.13%）</b>近持平，鋁 3M 跌至 <b>US$2,669／噸（−0.98%）</b>，鋁現貨溢價 <b>+US$101／噸</b>；印尼盾小升至 <b>Rp18,436</b>，印尼市場 12/24–25 休市。下面每張圖都可以點、可以篩選，點柱子看細節。</p>
+  <p class="note">漲跌顏色依台股習慣：紅漲、綠跌。盾金額記法：Rp1,000,000 = 1 條。</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="warn">
+    <b>⚠ 鋁價差仍要先確認：</b>鋁 Cash 比 3M 貴 <b>US$101／噸</b>，換算約 <b>Rp1,862,036／噸（約 1.86 條）</b>。報價、訂貨前先確認供應商用 <b>Cash 還是 3M</b>。銅則相反，3M 比 Cash 貴 US$68／噸。
+  </div>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB｜價格：12月23日 星期三</p><h2>金屬價格</h2>
+    <p class="sec-sub">LME 官方／結算價，前一日 vs 今日（US$／噸）</p>
+    <div class="card">
+      <h3>銅與鋁：前一日 vs 今日</h3>
+      <p class="hint">篩選只看銅或只看鋁；點任一根柱子看漲跌細節。</p>
+      <div class="seg" role="group" aria-label="金屬篩選" id="metalSeg">
+        <button data-v="all" aria-pressed="true">全部</button>
+        <button data-v="copper" aria-pressed="false">只看銅</button>
+        <button data-v="aluminium" aria-pressed="false">只看鋁</button>
+      </div>
+      <div class="chart tall" id="metalChart" role="img" aria-label="銅與鋁前一日與今日價格柱狀圖"></div>
+      <div class="detail" id="metalDetail">點柱子，這裡會顯示該項目的今日價、前一日價與漲跌幅。</div>
+    </div>
+
+    <div class="card">
+      <h3>Cash − 3M 價差</h3>
+      <p class="hint">正數 = 現貨比三個月期貴（現貨緊）；負數 = 現貨較便宜。</p>
+      <div class="chart" id="spreadChart" role="img" aria-label="銅與鋁 Cash 減 3M 價差圖"></div>
+      <div class="detail" id="spreadDetail">鋁 <b>+US$101／噸</b>（約 Rp1,862,036，1.86 條／噸）；銅 <b>−US$68／噸</b>。點柱子看說明。</div>
+      <div class="explain">
+        <h4>💡 Cash 跟 3M 差多少，是什麼意思？</h4>
+        <p><b>先講白話：</b>Cash（現貨價）＝「現在馬上拿貨」的價格；3M（3 個月期貨價）＝「3 個月後交貨」的價格。</p>
+        <p><b>① 3M 比 Cash 貴（正常，Contango 正價差）：</b>今天銅就是這樣，3M US$11,911 &gt; Cash US$11,843，貴 US$68。賣家幫你放倉庫 3 個月要付倉租、保險、利息，所以遠一點的本來就該貴一點，代表<b>現在不缺貨</b>。</p>
+        <p><b>② Cash 比 3M 貴（不正常，Backwardation 逆價差）：</b>今天鋁就是這樣，Cash US$2,770 &gt; 3M US$2,669，貴 US$101。大家寧願多付錢也要<b>現在馬上拿到貨</b>，代表近月貨仍偏緊、有人搶貨。</p>
+        <p><b>一句話記住：</b>3M 貴＝不缺貨（正常）；Cash 貴＝現在缺貨、大家搶貨（要警覺）。談價先問清楚用 Cash 還是 3M，一噸差約 Rp1,862,036（1.86 條）。</p>
+        <p class="id"><b>Bahasa Indonesia:</b> Cash = harga ambil barang sekarang; 3M = harga kirim 3 bulan lagi. Kalau 3M lebih mahal (contango), itu normal karena biaya gudang, asuransi, dan bunga — stok cukup. Kalau Cash lebih mahal (backwardation), stok sekarang ketat dan orang berebut barang. Saat negosiasi, pastikan dulu pakai harga Cash atau 3M.</p>
+      </div>
+      <div class="explain" style="margin-top:12px">
+        <h4>📰 銅鋁為什麼這樣走？（2026年12月23日 星期三國際新聞）</h4>
+        <p><b>銅近持平：Cash US$11,843／噸（−0.13%）、3M US$11,911（+0.01%），COMEX 銅 +0.42%。</b>智利 Los Bronces（洛斯布朗塞斯）由停產 10 天升級為關閉至落實安全措施為止，中國近月供應仍緊、洋山進口溢價 US$480／噸；但美元強、美國 PCE 通膨高於預期壓抑價格。</p>
+        <p><b>鋁跌：Cash US$2,770／噸（−0.36%）、3M US$2,669（−0.98%），盤中一度 US$2,634.5。</b>弱需求、印尼新增供應預期、庫存回升至 223,925 噸壓抑遠月；現貨溢價 +US$101／噸，近月仍偏緊。週三未查到新的鋁冶煉廠事故／罷工（是「未查到」，不是確定沒有）。</p>
+        <p class="id">查證：價格多來源一致；停產升級已核對，影響為市場分析，非保證。原文：<a href="https://www.aljazeera.com/amp/economy/2026/12/23/chile-shuts-down-major-copper-mine-amid-environmental-contamination-crisis" target="_blank" rel="noopener">Al Jazeera：Los Bronces 關閉</a>｜<a href="https://www.brecorder.com/news/40454999" target="_blank" rel="noopener">Reuters 轉載：鋁盤中低點</a>｜<a href="https://www.westmetall.com/en/markdaten.php?action=table&amp;field=LME_Al_stock" target="_blank" rel="noopener">Westmetall LME 鋁表</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB｜價格：12月23日 星期三</p><h2>黃金與匯率</h2>
+    <p class="sec-sub">國際金價約 US$3,625／盎司，反彈 +0.73%；Antam 金條 12/24 漲至 Rp2,440,000／克。</p>
+    <div class="card">
+      <h3 id="goldFxTitle">印尼本地金價（Rp／克）</h3>
+      <p class="hint">切換看黃金或匯率，兩者單位不同，分開看才準。</p>
+      <div class="seg" role="group" aria-label="黃金匯率切換" id="goldFxSeg">
+        <button data-v="gold" aria-pressed="true">黃金</button>
+        <button data-v="fx" aria-pressed="false">匯率 USD/IDR</button>
+      </div>
+      <div class="chart" id="goldFxChart" role="img" aria-label="黃金與匯率柱狀圖"></div>
+      <div class="detail" id="goldFxDetail">Antam 金條 <b>Rp2,440,000／克</b>（12/24 漲 Rp10,000），回購價 Rp2,166,000／克，買賣價差 Rp274,000／克。點柱子看細節；切換上方按鈕看匯率。</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB</p><h2>本地租金行情</h2>
+    <p class="sec-sub">Cikarang／Meikarta 一帶（單位：條，1 條 = Rp1,000,000）</p>
+    <div class="card">
+      <h3>租金比較</h3>
+      <p class="hint">對照物件用藍色標示；<b>點任一根柱子，該房詳情會直接跳出來</b>，不用往下滑。標「期間未確認」的是刊登價，租期還沒核實，不能直接當年租比。</p>
+      <div class="seg" role="group" aria-label="租金篩選" id="rentSeg">
+        <button data-v="all" aria-pressed="true">全部</button>
+        <button data-v="apartment" aria-pressed="false">只看公寓</button>
+        <button data-v="villa" aria-pressed="false">只看別墅</button>
+      </div>
+      <div class="rent-top-detail" id="rentTopDetail">👆 點下面任一根租金柱子，這裡和彈出框會顯示該房位置、大小、房型、價格、連結，以及跟你的房子差多少、為什麼貴／便宜。</div>
+      <div class="chart tall" id="rentChart" role="img" aria-label="租金比較柱狀圖"></div>
+      <div class="detail" id="rentDetail">Meikarta 三房對照價 <b>Rp40,000,000／年（40 條／年）</b>，同區刊登價 55 條；Colony 一帶別墅對照價 <b>Rp110,000,000／年（110 條／年）</b>。點柱子詳情會跳出來；下方物件名稱也可開原始刊登頁。</div>
+      <div class="listings">
+        <div class="listing"><a href="https://www.pinhome.id/disewa/apartemen-sekunder/unit/disewakan-apartemen-di-princeton-tower-district-1-meikarta-51021" target="_blank" rel="noopener">Princeton Tower 兩房刊登 ↗</a><span class="badge">公寓・數字矛盾</span>
+          <div class="meta">位置：Princeton Tower District 1，Meikarta（美卡達）｜2 房、45 m²、全家具</div>
+          <div class="price">內文 Rp2,800,000／月（2.8 條／月），標題卻寫 Rp5,200,000／月（5.2 條／月）</div>
+          <p><b>注意：</b>同頁數字不一致，不採信單一數字；圖表用內文月租×12 換算 33.6 條／年僅供參考，以實際詢問為準。</p></div>
+        <div class="listing"><a href="https://www.sewaapartemen.net/143775/apartemen-tipe-3br-meikarta-distrik-1-full-furnished-disewakan/" target="_blank" rel="noopener">Meikarta District 1 三房刊登 ↗</a><span class="badge">公寓</span>
+          <div class="meta">位置：Meikarta District 1（美卡達一區），Cikarang（芝卡朗）｜3 房、75 m²、全家具｜不含 IPL／水電，押金 Rp5,000,000（5 條）｜2026-11-26 發布，單一刊登，未確認是否仍可租</div>
+          <div class="price">Rp55,000,000／年（55 條／年），或 Rp5,000,000／月（5 條／月）</div>
+          <p><b>跟你比：</b>對照價 Rp40,000,000／年（40 條／年，約 87 m²、附家具），比這間便宜 15 條。這間貴的原因主要是全家具、可月租彈性大、刊登開價留議價空間。</p></div>
+        <div class="listing"><a href="https://aneas.net/6112-Rumah_Disewakan_di_Cluster_Taman_Beverly_Lippo_Cikarang.html" target="_blank" rel="noopener">Cluster Taman Beverly 別墅刊登 ↗</a><span class="badge">別墅</span>
+          <div class="meta">位置：Taman Beverly 社區，Lippo Cikarang（力寶芝卡朗）｜土地 216 m²、建物 160 m²、4 房＋1 傭人房、全家具｜期間未明示，依慣例應為年租，未確認</div>
+          <div class="price">Rp120,000,000（120 條，期間待確認）</div>
+          <p><b>對照：</b>Colony 一帶對照價 Rp110,000,000／年（110 條／年，土地 200.48 m²、建物 129 m²、4 房＋傭人房）。這間土地建物較大、又全家具，開價高 10 條合理；若期間確為年租，是最接近的對照。</p></div>
+        <div class="listing"><a href="https://aneas.net/6483-Rumah_Disewakan_di_Cluster_Oakwood_Lippo_Cikarang.html" target="_blank" rel="noopener">Cluster Oakwood 別墅刊登 ↗</a><span class="badge">別墅</span>
+          <div class="meta">位置：Oakwood 社區，Lippo Cikarang（力寶芝卡朗）｜土地 200 m²、建物 140 m²、3 房＋1 傭人房、半家具｜期間未明示</div>
+          <div class="price">Rp85,000,000（85 條，期間待確認）</div>
+          <p><b>對照：</b>土地與 Colony 對照戶幾乎一樣大（200 vs 200.48 m²），建物稍大、半家具，開 85 條。便宜可能原因：社區位置／屋況／屋齡不同，或期間不是一年（未確認前不能直接比）。</p></div>
+        <div class="listing"><a href="https://rumah.trovit.co.id/detail/01a0b2c0-c888-75c8-994e-2818b22e2eed?t_pvid=e942bcf0-b59d-474e-bc6c-1174ba8a24fb&page=1&t_sec=59&pos=22&search_terms=sukabumi&origin=2&type=direct&trovit_type=2&search_terms=sukabumi" target="_blank" rel="noopener">Cluster Cosmo 別墅刊登 ↗</a><span class="badge">別墅</span>
+          <div class="meta">位置：Cosmo 社區，Lippo Cikarang（力寶芝卡朗）一帶｜土地 105 m²、建物 95 m²、3 房／3 衛｜家具與期間未明示</div>
+          <div class="price">Rp65,000,000（65 條，期間待確認）</div>
+          <p><b>對照：</b>土地只有 Colony 對照戶的一半左右、房間少一間，便宜 45 條主要是<b>房子比較小</b>，屬不同級距。</p></div>
+        <div class="listing"><a href="https://sava.co.id/print-property/disewakan-rumah-minimalis-siap-huni-di-lippo-cikarang-bekasi-jawa-barat-5911" target="_blank" rel="noopener">Jl. Danau Kelimutu 大坪數別墅 ↗</a><span class="badge">別墅・另一級距</span>
+          <div class="meta">位置：Jl. Danau Kelimutu（克利穆圖湖路），Lippo Cikarang（力寶芝卡朗）｜土地 308 m²、建物 215 m²、4 房、全家具</div>
+          <div class="price">Rp200,000,000／年（200 條／年）</div>
+          <p><b>對照：</b>土地建物較大、又全家具，貴近一倍是級距不同，不宜直接對照。</p></div>
+        <div class="listing"><a href="https://www.titipunit.com/2026/11/laporan-pasar-sewa-cikarang-q4-2026.html" target="_blank" rel="noopener">TitipUnit Cikarang 租金彙整 ↗</a><span class="badge">彙整參考</span>
+          <div class="meta">業者由 2026 年 11 月刊登彙整，非機構研究：Meikarta studio 約 Rp1,500,000／月起、2 房 Rp2,500,000–3,500,000／月；Orange County studio Rp5,400,000–7,000,000／月、2 房 Rp9,200,000–10,400,000／月</div>
+          <p><b>怎麼看：</b>Orange County 定位較高所以月租貴很多；Meikarta 一般戶型月租換算年租多在 30–42 條，對照價 40 條在區間內，全家具三房刊登可到 55 條。</p></div>
+      </div>
+      <p class="hint" style="margin-top:12px">提醒：以上都是公開刊登開價、不是成交價；標「期間待確認」的，頁面沒寫是一年還是其他期間，點連結進去確認前不要直接當年租比較。本次搜尋仍沒找到 The Colony 本社區其他戶的公開出租刊登。</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB｜12月23日 星期三官方價</p><h2>數字總表</h2>
+    <p class="sec-sub">12 月 23 日官方價，一表看完</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>項目</th><th>今日</th><th>前一日</th><th>漲跌</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB</p><h2>今日要聞</h2>
+    <p class="sec-sub">點標題可展開／收起全文，每則附原文與查證狀態</p>
+    <div class="card"><details class="news-item"><summary>印尼財經｜IHSG 漲 0.05% 收 5,189.21，12/24–25 休市</summary><p>聖誕假期前交投清淡，Bursa Efek Indonesia（印尼證券交易所）12/28 恢復交易。</p><p>查證：已核對，多來源一致｜<a href="https://ajaib.co.id/belajar/berita/ihsg-hari-ini-23-desember-2026-kredit-korporasi-tumbuh-tpia-ptro" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼財經｜財政部與央行強化 2027 協調，SBN 債務置換</summary><p>2027 赤字目標 2.40% GDP、通膨 2.5±1%；Covid 時期 SBN 2027 下半年 debt switch，金額未公布。會議在 Jakarta（雅加達）Gedung AA Maramis（AA 馬拉米斯大樓）。</p><p>查證：已核對，含官方來源｜<a href="https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827626.aspx" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼財經｜2027 補貼燃油價格仍未決定</summary><p>BBM、LPG、電價保證至 2026-12-31 不漲，B50 籌備中；1 月調漲說法屬未證實傳聞，不是已決定政策。</p><p>查證：未決定已核對，幅度未證實｜<a href="https://www.kabarbursa.com/makro/harga-bbm-tak-naik-beban-subsidi-energi-tembus-rp800-triliun" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜Prabowo 要求檢討「不站在人民一方」的法律</summary><p>12/22 在 Jakarta Selatan（南雅加達）Kejaksaan Agung（總檢察署）演講，未點名法案與時程。</p><p>查證：已核對，多來源一致｜<a href="https://www.idnvoice.com/politik-hukum/59363/prabowo-minta-uu-yang-tak-berpihak-kepada-rakyat-ditinjau-kembali" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜地方首長由 DPRD 選出再被提出</summary><p>Mendagri（內政部長）Tito 在 Jakarta（雅加達）KPK（肅貪委員會）大樓發言；只是提案討論，法律尚未改變。</p><p>查證：已核對，多來源一致｜<a href="https://www.bloombergtechnoz.com/detail-news/131526/mendagri-usul-kepala-daerah-dipilih-dprd-banyak-kasus-korupsi" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜涉涉嫌叛亂案將級警官累計 6 人被開除</summary><p>PTDH（不名譽開除）為倫理處分，刑事部分仍是涉嫌，未經法院確定判決。Operasi Lilin 2026 維安 12/23 啟動。</p><p>查證：已核對，刑事未定讞｜<a href="https://www.ntvnews.id/news/01132157/bertambah-6-jenderal-polri-dipecat-terkait-kasus-dugaan-makar-terhadap-prabowo" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜Papua 223 公里道路 Rp4,400,000,000,000（4,400M）</summary><p>另 Rp1,240,000,000,000（1,240M）衝突後重建；副總統 Amran 在 Jakarta Selatan（南雅加達）副總統府說明。</p><p>查證：已核對，多來源一致｜<a href="https://investor.id/business/467009/pemerintah-siapkan-rp-44-triliun-bangun-223-km-jalan-di-papua" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜Sumatera 107 段國道、45 座橋恢復通行</summary><p>「可通行」不等於永久重建完成，整體復原約 67.69%，分階段至 2028 年。</p><p>查證：已核對，多來源一致｜<a href="https://www.newshive.id/read/daerah/kementerian-pu-pulihkan-107-ruas-jalan" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜PT DSI 出口單一中介收費公布</summary><p>2027-01-01 起煤炭、棕櫚油、鐵合金經 PT DSI，每份合約 Rp2,500,000（2.5條）加 FOB 0.50%；條文應再以 JDIH 核對。</p><p>查證：已核對，條文待核對｜<a href="https://www.industry.co.id/read/161127/danantara-mulai-jadi-perantara-tunggal-ekspor-batu-bara-sawit-dan-ferroalloy-pada-2027" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜台股重挫 1,396.36 點收 37,271.13</summary><p>跌 3.61%，台積電跌 NT$80 收 NT$2,065；美國晶片管制與輝達降評壓 AI 股。</p><p>查證：已核對，多來源一致｜<a href="https://www.cna.com.tw/news/afe/202612230156.aspx" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜出口年增 47.4%，成長預測逾 13%</summary><p>1–11 月出口 US$851,020,000,000；13.28%／13.5% 為機構預測，非已實現。</p><p>查證：多來源一致，屬預測｜<a href="https://news.cnyes.com/news/id/6702622?utm_source=pnn&utm_medium=referral" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜普發 NT$10,000 農曆年前準備中</summary><p>總預算審查仍落後，時程細節待交叉確認。</p><p>查證：單一主要來源｜<a href="https://www.cna.com.tw/news/aipl/202612230204.aspx" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜殺警案改判無期引發守夜</summary><p>藍白推動修法終身不得假釋，檢方已上訴三審。</p><p>查證：單一主要來源｜<a href="https://www.cna.com.tw/news/aipl/202612230356.aspx" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜Los Bronces 升級關閉至落實安全措施</summary><p>不再只是停產 10 天，複查未達標，停產可能延長；2025 年產銅逾 164,000 噸。</p><p>查證：已核對，多來源一致｜<a href="https://www.aljazeera.com/amp/economy/2026/12/23/chile-shuts-down-major-copper-mine-amid-environmental-contamination-crisis" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜印尼出口單一窗口收費公布</summary><p>煤炭、棕櫚油、鐵合金自 2027-01-01 經 PT DSI，可能影響出貨節奏。</p><p>查證：已核對｜<a href="https://www.industry.co.id/read/161127/danantara-mulai-jadi-perantara-tunggal-ekspor-batu-bara-sawit-dan-ferroalloy-pada-2027" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜鋁庫存回升至 223,925 噸</summary><p>單日 +5,600 噸；週三未查到新的鋁冶煉廠事故／罷工（未查到，非確定沒有）。</p><p>查證：已核對｜<a href="https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Al_stock" target="_blank" rel="noopener">原文連結</a></p></details></div>
+  </section>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB</p><h2>女媧模式・名人思維</h2>
+    <p class="sec-sub">每天一位名人，一句名言原文＋中文，用他的思維看今天簡報</p>
+    <div class="card"><div class="explain" style="margin-top:0">
+      <h4>Richard Feynman（理查・費曼）</h4>
+      <p style="font-size:19px"><b>"The first principle is that you must not fool yourself — and you are the easiest person to fool."</b></p>
+      <p style="font-size:17px"><b>「第一原則是：你絕不能欺騙自己——而你正是最容易被自己欺騙的人。」</b></p>
+      <p><b>思維模型：</b>先承認自己最容易看錯，再用可驗證的數字檢查，不用感覺代替證據。</p>
+      <p><b>用在今天：</b>最容易騙自己的是把盤中價當官方價、把刊登價當成交價、把「2027 燃油未決定」聽成「不會漲」。銅鋁報價先分清 Cash／3M 與官方／盤中口徑；租金只看社區、大小、家具與公開刊登價；燃油與出口新制等正式決定／條文，再調整成本假設。</p>
+    </div></div>
+  </section>
+
+  <section>
+    <p class="sec-date">2026年12月24日 星期四 08:00 WIB</p><h2>來源</h2>
+    <div class="card sources">
+      <ul style="margin:0;padding-left:18px">
+        <li>LME 價格：<a href="https://meltvalue.com/lme-prices" target="_blank" rel="noopener">meltvalue.com/lme-prices</a></li>
+        <li>LME 鋁表（Westmetall）：<a href="https://www.westmetall.com/en/markdaten.php?action=table&amp;field=LME_Al_stock" target="_blank" rel="noopener">westmetall.com</a></li>
+        <li>鋁盤中低點（Reuters 轉載）：<a href="https://www.brecorder.com/news/40454999" target="_blank" rel="noopener">brecorder.com/news/40454814</a></li>
+        <li>COMEX 銅（Morningstar／Dow Jones）：<a href="https://www.morningstar.com/news/dow-jones/202612234590/comex-copper-settles-042-higher-at-54110-data-talk" target="_blank" rel="noopener">morningstar.com</a></li>
+        <li>印尼盾（Bloomberg Technoz）：<a href="https://www.bloombergtechnoz.com/detail-news/131527/rupiah-menguat-di-hari-terakhir-jelang-libur-natal" target="_blank" rel="noopener">bloombergtechnoz.com</a></li>
+        <li>Antam 金價 12/24：<a href="https://www.fxstreet-id.com/news/emas-antam-hari-ini-24-desember-harganya-naik-rp10000-menjadi-rp2440000-202612240033" target="_blank" rel="noopener">fxstreet-id.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="disclaimer">本頁為 2026 年 12 月 24 日簡報快照，價格為 12 月 23 日官方／結算價，之後不自動更新。內容僅供參考，不構成投資建議；交易與報價請以供應商及官方即時報價為準。</p>
+
+<div class="rent-pop" id="rentPop" role="dialog" aria-modal="true" aria-labelledby="rentPopTitle">
+  <div class="rent-pop-card">
+    <button class="rent-pop-close" id="rentPopClose" aria-label="關閉">✕</button>
+    <div id="rentPopBody"></div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return n.toLocaleString("en-US"); };
+  var dark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  /* ---------- data (2026-12-24 briefing, 12/23 official) ---------- */
+  var metals = [
+    {key:"copper",    name:"銅 Cash",  today:11843, prev:11858, pct:-0.13},
+    {key:"copper",    name:"銅 3M",    today:11911, prev:11910, pct:0.01},
+    {key:"aluminium", name:"鋁 Cash",  today: 2770, prev: 2780, pct:-0.36},
+    {key:"aluminium", name:"鋁 3M",    today: 2669, prev:2695.5, pct:-0.98}
+  ];
+  var kpis = [
+    {label:"LME 銅 Cash", val:"11,843", unit:"US$/噸", pct:-0.13, prev:"前一日 11,858"},
+    {label:"LME 銅 3M", val:"11,911", unit:"US$/噸", pct:0.01, prev:"3M 比 Cash 貴 US$68"},
+    {label:"LME 鋁 Cash", val:"2,770", unit:"US$/噸", pct:-0.36, prev:"前一日 2,780"},
+    {label:"LME 鋁 3M", val:"2,669", unit:"US$/噸", pct:-0.98, prev:"溢價 +US$101／噸"},
+    {label:"COMEX 銅", val:"5.4110", unit:"US$/磅", pct:0.42, prev:"紐約近月結算"},
+    {label:"USD/IDR 即期", val:"Rp18,436", unit:"", pct:0.05, pctText:"盾 +0.05%", prev:"JISDOR Rp18,442"},
+    {label:"國際金價", val:"3,625", unit:"US$/盎司", pct:0.73, pctText:"約 +0.73%", prev:"連跌三天後反彈"},
+    {label:"Antam 金條", val:"Rp2,440,000", unit:"/克", pct:0.41, prev:"12/24 漲 Rp10,000 · 回購 Rp2,166,000"}
+  ];
+  var rents = [
+    {name:"Princeton Tower 兩房", type:"apartment", tiao:33.6, mine:false, note:"Princeton Tower District 1，2 房 45 m² 全家具，內文 Rp2,800,000／月（圖表×12 換算 33.6 條／年）但標題 Rp5,200,000／月，數字矛盾，以實際詢問為準"},
+    {name:"Meikarta 三房對照", type:"apartment", tiao:40,  mine:true,  note:"Meikarta（美卡達）約 87 m²、3 房、附家具，對照價 Rp40,000,000／年（40 條／年）"},
+    {name:"Meikarta District 1 刊登", type:"apartment", tiao:55, mine:false, note:"Meikarta District 1，3 房 75 m² 全家具，Rp55,000,000／年（55 條），不含 IPL／水電。比你貴 15 條：全家具＋可月租＋刊登開價留議價空間"},
+    {name:"Cosmo 別墅刊登", type:"villa", tiao:65, mine:false, note:"Cosmo 社區，土地 105 m²、建物 95 m²、3 房，Rp65,000,000（65 條，期間待確認）。便宜主因是土地只有你 Colony 一半左右"},
+    {name:"Oakwood 別墅刊登", type:"villa", tiao:85, mine:false, note:"Oakwood 社區，土地 200 m²、建物 140 m²、3 房＋傭人房、半家具，Rp85,000,000（85 條，期間待確認）。土地與對照戶相同卻較便宜"},
+    {name:"Colony 別墅對照", type:"villa", tiao:110, mine:true, note:"The Colony @ Waterfront，土地 200.48 m²、建物 129 m²、4 房＋傭人房，對照價 Rp110,000,000／年（110 條／年）"},
+    {name:"Taman Beverly 別墅刊登", type:"villa", tiao:120, mine:false, note:"Taman Beverly 社區，土地 216 m²、建物 160 m²、4 房＋傭人房、全家具，Rp120,000,000（120 條，期間待確認）。比你大又全家具，貴 10 條合理"},
+    {name:"Danau Kelimutu 大別墅", type:"villa", tiao:200, mine:false, note:"Jl. Danau Kelimutu，土地 308 m²、建物 215 m²、4 房、全家具，Rp200,000,000／年（200 條）。級距不同，不宜直接對照"}
+  ];
+
+
+  var rentExtra = {
+    "Princeton Tower 兩房":{loc:"Princeton Tower District 1，Meikarta（美卡達）",size:"45 m²",rooms:"2 房，全家具",price:"內文 Rp2,800,000／月（2.8 條／月）；標題 Rp5,200,000／月（5.2 條／月）",link:"https://www.pinhome.id/disewa/apartemen-sekunder/unit/disewakan-apartemen-di-princeton-tower-district-1-meikarta-51021",compare:"同頁數字不一致，不採信單一數字；圖表 33.6 條是內文月租×12 換算，僅供參考。"},
+    "Meikarta 三房對照":{loc:"Meikarta（美卡達），Cikarang（芝卡朗）",size:"約 87 m²",rooms:"3 房／2 衛，附家具",price:"Rp40,000,000／年（40 條／年）",link:"",compare:"對照價 Rp40,000,000／年（40 條／年）；同區全家具三房刊登 55 條。"},
+    "Meikarta District 1 刊登":{loc:"Meikarta District 1（美卡達一區），Cikarang（芝卡朗）",size:"75 m²",rooms:"3 房，全家具，不含 IPL／水電，押金 Rp5,000,000（5 條）",price:"Rp55,000,000／年（55 條／年），或 Rp5,000,000／月",link:"https://www.sewaapartemen.net/143775/apartemen-tipe-3br-meikarta-distrik-1-full-furnished-disewakan/",compare:"比對照價貴 15 條：全家具、可月租、刊登開價留議價空間。"},
+    "Cosmo 別墅刊登":{loc:"Cosmo 社區，Lippo Cikarang（力寶芝卡朗）一帶",size:"土地 105 m²、建物 95 m²",rooms:"3 房／3 衛，家具未明示",price:"Rp65,000,000（65 條，期間待確認）",link:"https://rumah.trovit.co.id/detail/01a0b2c0-c888-75c8-994e-2818b22e2eed?t_pvid=e942bcf0-b59d-474e-bc6c-1174ba8a24fb&page=1&t_sec=59&pos=22&search_terms=sukabumi&origin=2&type=direct&trovit_type=2&search_terms=sukabumi",compare:"比 Colony 對照價便宜 45 條，主因土地較小、少一房，屬小一級距。"},
+    "Oakwood 別墅刊登":{loc:"Oakwood 社區，Lippo Cikarang（力寶芝卡朗）",size:"土地 200 m²、建物 140 m²",rooms:"3 房＋1 傭人房，半家具",price:"Rp85,000,000（85 條，期間待確認）",link:"https://aneas.net/6483-Rumah_Disewakan_di_Cluster_Oakwood_Lippo_Cikarang.html",compare:"土地與 Colony 對照戶幾乎一樣、半家具，便宜 25 條；可能位置／屋況／屋齡不同，或期間不是一年。"},
+    "Colony 別墅對照":{loc:"The Colony @ Waterfront，Lippo Cikarang（力寶芝卡朗）",size:"土地 200.48 m²、建物 129 m²",rooms:"4 房＋傭人房",price:"Rp110,000,000／年（110 條／年）",link:"",compare:"對照價 Rp110,000,000／年（110 條／年）；Taman Beverly 全家具較大開 120 條，Oakwood 同土地半家具開 85 條（期間待確認）。"},
+    "Taman Beverly 別墅刊登":{loc:"Taman Beverly 社區，Lippo Cikarang（力寶芝卡朗）",size:"土地 216 m²、建物 160 m²",rooms:"4 房＋1 傭人房，全家具",price:"Rp120,000,000（120 條，期間待確認）",link:"https://aneas.net/6112-Rumah_Disewakan_di_Cluster_Taman_Beverly_Lippo_Cikarang.html",compare:"比 Colony 對照價貴 10 條：土地建物較大、又全家具；若期間確為年租，是最接近的對照。"},
+    "Danau Kelimutu 大別墅":{loc:"Jl. Danau Kelimutu（克利穆圖湖路），Lippo Cikarang（力寶芝卡朗）",size:"土地 308 m²、建物 215 m²",rooms:"4 房，全家具",price:"Rp200,000,000／年（200 條／年）",link:"https://sava.co.id/print-property/disewakan-rumah-minimalis-siap-huni-di-lippo-cikarang-bekasi-jawa-barat-5911",compare:"比 Colony 對照價貴 90 條：土地建物較大、全家具，屬另一級距，不宜直接對照。"}
+  };
+  function showRent(r){
+    var x = rentExtra[r.name] || {};
+    var html = '<h3 id="rentPopTitle">' + r.name + '</h3>' +
+      '<div class="rent-pop-price">' + (x.price || (r.tiao + " 條")) + '</div>' +
+      '<p><b>位置：</b>' + (x.loc || "—") + '</p>' +
+      '<p><b>大小：</b>' + (x.size || "—") + '｜<b>房型：</b>' + (x.rooms || "—") + '</p>' +
+      '<p><b>對照說明：</b>' + (x.compare || r.note) + '</p>' +
+      (x.link ? '<p><a href="' + x.link + '" target="_blank" rel="noopener">開原始刊登頁看位置與照片 ↗</a></p>' : '<p>這是對照物件，沒有刊登連結。</p>');
+    document.getElementById("rentTopDetail").innerHTML = html;
+    document.getElementById("rentDetail").innerHTML = html;
+    document.getElementById("rentPopBody").innerHTML = html;
+    document.getElementById("rentPop").classList.add("open");
+    document.getElementById("rentTopDetail").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  document.getElementById("rentPopClose").addEventListener("click", function(){ document.getElementById("rentPop").classList.remove("open"); });
+  document.getElementById("rentPop").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("open"); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") document.getElementById("rentPop").classList.remove("open"); });
+
+  /* ---------- KPI cards ---------- */
+  document.getElementById("kpis").innerHTML = kpis.map(function(k){
+    var cls = k.pct > 0 ? "up" : (k.pct < 0 ? "down" : "flat");
+    var arrow = k.pct > 0 ? "▲ " : (k.pct < 0 ? "▼ " : "— ");
+    var pct = k.pctText || ((k.pct > 0 ? "+" : "") + k.pct.toFixed(2) + "%");
+    if (k.pct === 0) pct = "持平 0.00%";
+    return '<div class="kpi"><div class="label">' + k.label + '</div>' +
+      '<div class="val">' + k.val + (k.unit ? ' <small>' + k.unit + '</small>' : '') + '</div>' +
+      '<div class="chg ' + cls + '">' + arrow + pct + '</div>' +
+      '<div class="prev">' + k.prev + '</div></div>';
+  }).join("");
+
+  /* ---------- table ---------- */
+  var rows = metals.map(function(m){
+    var cls = m.pct >= 0 ? "up" : "down";
+    return "<tr><td>LME " + m.name + "（US$/噸）</td><td><b>" + fmt(m.today) + "</b></td><td>" + fmt(m.prev) +
+      '</td><td class="' + cls + '">' + (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%</td></tr>";
+  });
+  rows.push('<tr><td>COMEX 銅（US$/磅）</td><td><b>5.4110</b></td><td>5.3885</td><td class="up">+0.42%</td></tr>');
+  rows.push('<tr><td>USD/IDR 即期</td><td><b>Rp18,436</b></td><td>Rp18,446</td><td class="up">盾 +0.05%</td></tr>');
+  rows.push('<tr><td>USD/IDR JISDOR（不同基準）</td><td><b>Rp18,442</b></td><td>Rp18,440</td><td>—</td></tr>');
+  rows.push('<tr><td>國際金價（US$/盎司）</td><td><b>3,625</b></td><td>約 3,598</td><td class="up">約 +0.73%</td></tr>');
+  rows.push('<tr><td>Antam 金條 12/24（Rp/克）</td><td><b>Rp2,440,000</b></td><td>Rp2,430,000</td><td class="up">+0.41%</td></tr>');
+  rows.push('<tr><td>Antam 回購 12/24（Rp/克）</td><td><b>Rp2,166,000</b></td><td>Rp2,149,000</td><td>價差 Rp274,000</td></tr>');
+  rows.push('<tr><td>銅 Cash − 3M（US$/噸）</td><td><b>−68</b></td><td>−52</td><td>3M 貴＝不缺貨</td></tr>');
+  rows.push('<tr><td>鋁 Cash − 3M（US$/噸）</td><td><b>+101</b></td><td>+84.5</td><td>約 Rp1,862,036（1.86 條）</td></tr>');
+  document.getElementById("tableBody").innerHTML = rows.join("");
+
+  /* ---------- echarts ---------- */
+  function colors(){
+    return dark.matches
+      ? {ink:"#f5f5f7", sub:"#a1a1a6", line:"#38383a", blue:"#2997ff", grey:"#636366", red:"#ff453a", green:"#30d158", amber:"#ffb340"}
+      : {ink:"#1d1d1f", sub:"#6e6e73", line:"#e8e8ed", blue:"#0071e3", grey:"#c7c7cc", red:"#d70015", green:"#008a2e", amber:"#e07b00"};
+  }
+  function base(c){
+    return {
+      textStyle:{fontFamily:'-apple-system,"PingFang TC","Noto Sans TC",sans-serif', color:c.ink},
+      animationDuration:700,
+      tooltip:{trigger:"item", confine:true,
+        backgroundColor: dark.matches ? "#2c2c2e" : "#fff",
+        borderColor:c.line, textStyle:{color:c.ink, fontSize:14}},
+      grid:{left:14, right:20, top:44, bottom:8, containLabel:true}
+    };
+  }
+  function axis(c, unit){
+    return {type:"value", min:0, name:unit, nameTextStyle:{color:c.sub},
+      axisLabel:{color:c.sub, formatter:function(v){return fmt(v);}},
+      splitLine:{lineStyle:{color:c.line}}};
+  }
+  function catAxis(c){
+    return {type:"category", axisLabel:{color:c.ink, fontSize:13, interval:0},
+      axisLine:{lineStyle:{color:c.line}}, axisTick:{show:false}};
+  }
+
+  var hasEcharts = typeof echarts !== "undefined";
+  var charts = {};
+  if (hasEcharts) {
+    ["metalChart","spreadChart","goldFxChart","rentChart"].forEach(function(id){
+      charts[id] = echarts.init(document.getElementById(id));
+    });
+  } else {
+    ["metalChart","spreadChart","goldFxChart","rentChart"].forEach(function(id){
+      document.getElementById(id).innerHTML =
+        '<p style="color:var(--sub);padding:24px 4px">圖表載入中…若長時間空白，請檢查網路後重新整理；下方數字總表有完整數據。</p>';
+    });
+  }
+
+  var state = {metal:"all", goldFx:"gold", rent:"all"};
+
+  function renderMetal(){
+    if (!hasEcharts) return;
+    var c = colors();
+    var list = metals.filter(function(m){ return state.metal === "all" || m.key === state.metal; });
+    var opt = base(c);
+    opt.legend = {top:0, textStyle:{color:c.ink}, icon:"roundRect"};
+    opt.xAxis = catAxis(c); opt.xAxis.data = list.map(function(m){return m.name;});
+    opt.yAxis = axis(c, "US$/噸");
+    opt.tooltip.formatter = function(p){
+      var m = list[p.dataIndex];
+      return "<b>LME " + m.name + "</b><br>今日 US$" + fmt(m.today) + "/噸（" +
+        (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%）<br>前一日 US$" + fmt(m.prev) + "/噸";
+    };
+    opt.series = [
+      {name:"前一日", type:"bar", barMaxWidth:44, itemStyle:{color:c.grey, borderRadius:[6,6,0,0]},
+       label:{show:true, position:"top", color:c.sub, fontSize:12, formatter:function(p){return fmt(p.value);}},
+       data:list.map(function(m){return m.prev;})},
+      {name:"今日", type:"bar", barMaxWidth:44,
+       itemStyle:{borderRadius:[6,6,0,0], color:function(p){ return list[p.dataIndex].pct >= 0 ? c.red : c.green; }},
+       label:{show:true, position:"top", color:c.ink, fontWeight:700, fontSize:13, formatter:function(p){return fmt(p.value);}},
+       data:list.map(function(m){return m.today;})}
+    ];
+    charts.metalChart.setOption(opt, true);
+    charts.metalChart.off("click");
+    charts.metalChart.on("click", function(p){
+      var m = list[p.dataIndex]; if(!m) return;
+      var diff = m.today - m.prev;
+      document.getElementById("metalDetail").innerHTML =
+        "<b>LME " + m.name + "</b>：今日 <b>US$" + fmt(m.today) + "/噸</b>，前一日 US$" + fmt(m.prev) +
+        "/噸，變動 <b>" + (diff >= 0 ? "+" : "−") + "US$" + fmt(Math.abs(diff)) + "（" +
+        (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%）</b>。";
+    });
+  }
+
+  function renderSpread(){
+    if (!hasEcharts) return;
+    var c = colors();
+    var data = [
+      {name:"銅 Cash − 3M", value:-68, note:"3M 比現貨貴 US$68/噸，正常正價差，近月相對不缺貨。"},
+      {name:"鋁 Cash − 3M", value:101, note:"現貨比三個月期貴 US$101/噸，約 Rp1,862,036（1.86 條）/噸，近月仍偏緊，報價先確認 Cash 還是 3M。"}
+    ];
+    var opt = base(c);
+    opt.grid.top = 30;
+    opt.xAxis = catAxis(c); opt.xAxis.data = data.map(function(d){return d.name;});
+    opt.yAxis = {type:"value", name:"US$/噸", nameTextStyle:{color:c.sub},
+      axisLabel:{color:c.sub}, splitLine:{lineStyle:{color:c.line}}};
+    opt.tooltip.formatter = function(p){
+      var d = data[p.dataIndex];
+      return "<b>" + d.name + "</b><br>" + (d.value >= 0 ? "+" : "−") + "US$" + Math.abs(d.value) + "/噸";
+    };
+    opt.series = [{type:"bar", barMaxWidth:90,
+      itemStyle:{borderRadius:6, color:function(p){ return data[p.dataIndex].value >= 0 ? c.amber : c.blue; }},
+      label:{show:true, position:"outside", color:c.ink, fontWeight:700, fontSize:15,
+        formatter:function(p){ return (p.value >= 0 ? "+" : "−") + Math.abs(p.value); }},
+      markLine:{silent:true, symbol:"none", lineStyle:{color:c.sub, width:1},
+        label:{show:false}, data:[{yAxis:0}]},
+      data:data.map(function(d){return d.value;})}];
+    charts.spreadChart.setOption(opt, true);
+    charts.spreadChart.off("click");
+    charts.spreadChart.on("click", function(p){
+      var d = data[p.dataIndex]; if(!d) return;
+      document.getElementById("spreadDetail").innerHTML = "<b>" + d.name + " " +
+        (d.value >= 0 ? "+" : "−") + "US$" + Math.abs(d.value) + "/噸</b>：" + d.note;
+    });
+  }
+
+  function renderGoldFx(){
+    var c = colors();
+    var isGold = state.goldFx === "gold";
+    document.getElementById("goldFxTitle").textContent =
+      isGold ? "印尼本地金價（Rp／克）" : "美元兌印尼盾（Rp）";
+    if (!hasEcharts) return;
+    var data = isGold ? [
+      {name:"Antam 回購", value:2166000, note:"12/24 賣回給 Antam Rp2,166,000/克，漲 Rp17,000。"},
+      {name:"Antam 金條", value:2440000, note:"12/24 漲 Rp10,000 至 Rp2,440,000/克；與回購價差 Rp274,000/克。"},
+      {name:"Antam 前一日", value:2430000, note:"12/23 Rp2,430,000/克，buyback Rp2,149,000/克。"}
+    ] : [
+      {name:"即期匯率", value:18436, note:"盾升 0.05% 至 Rp18,436/美元；盾貶對賣美元有利、用盾買美元不利。"},
+      {name:"JISDOR", value:18442, note:"央行參考匯率 Rp18,442，與即期不同基準，不要直接相減。"},
+      {name:"Refinitiv 口徑", value:18420, note:"Refinitiv 收 Rp18,420，與 Rp18,436 不一致，以你的銀行即時報價為準。"}
+    ];
+    var opt = base(c);
+    opt.grid.top = 34;
+    opt.xAxis = catAxis(c); opt.xAxis.data = data.map(function(d){return d.name;});
+    opt.yAxis = axis(c, isGold ? "Rp/克" : "Rp");
+    opt.tooltip.formatter = function(p){
+      return "<b>" + data[p.dataIndex].name + "</b><br>Rp" + fmt(p.value) + (isGold ? "/克" : "");
+    };
+    opt.series = [{type:"bar", barMaxWidth:90,
+      itemStyle:{color:c.blue, borderRadius:[6,6,0,0]},
+      label:{show:true, position:"top", color:c.ink, fontWeight:700, fontSize:13,
+        formatter:function(p){ return "Rp" + fmt(p.value); }},
+      data:data.map(function(d){return d.value;})}];
+    charts.goldFxChart.setOption(opt, true);
+    charts.goldFxChart.off("click");
+    charts.goldFxChart.on("click", function(p){
+      var d = data[p.dataIndex]; if(!d) return;
+      document.getElementById("goldFxDetail").innerHTML =
+        "<b>" + d.name + " Rp" + fmt(d.value) + (isGold ? "/克" : "") + "</b>：" + d.note;
+    });
+  }
+
+  function renderRent(){
+    if (!hasEcharts) return;
+    var c = colors();
+    var list = rents.filter(function(r){ return state.rent === "all" || r.type === state.rent; })
+                    .slice().sort(function(a,b){ return a.tiao - b.tiao; });
+    var opt = base(c);
+    opt.grid = {left:8, right:64, top:16, bottom:8, containLabel:true};
+    opt.yAxis = {type:"category", inverse:true, data:list.map(function(r){return r.name;}),
+      axisLabel:{color:c.ink, fontSize:13}, axisLine:{lineStyle:{color:c.line}}, axisTick:{show:false}};
+    opt.xAxis = {type:"value", min:0, name:"條（Rp1,000,000）", nameTextStyle:{color:c.sub},
+      axisLabel:{color:c.sub}, splitLine:{lineStyle:{color:c.line}}};
+    opt.tooltip.formatter = function(p){
+      var r = list[p.dataIndex];
+      return "<b>" + r.name + "</b><br>Rp" + fmt(r.tiao * 1000000) + "（" + r.tiao + " 條）";
+    };
+    opt.series = [{type:"bar", barMaxWidth:34, cursor:"pointer",
+      itemStyle:{borderRadius:[0,6,6,0], color:function(p){ return list[p.dataIndex].mine ? c.blue : c.grey; }},
+      label:{show:true, position:"right", color:c.ink, fontWeight:700, fontSize:13,
+        formatter:function(p){ return p.value + " 條"; }},
+      data:list.map(function(r){return r.tiao;})}];
+    charts.rentChart.setOption(opt, true);
+    charts.rentChart.off("click");
+    charts.rentChart.on("click", function(p){
+      var r = list[p.dataIndex]; if(!r) return;
+      showRent(r);
+    });
+  }
+
+  function renderAll(){ renderMetal(); renderSpread(); renderGoldFx(); renderRent(); }
+
+  function seg(id, key, render){
+    var el = document.getElementById(id);
+    el.addEventListener("click", function(e){
+      var btn = e.target.closest("button"); if(!btn) return;
+      state[key] = btn.getAttribute("data-v");
+      Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  }
+  seg("metalSeg", "metal", renderMetal);
+  seg("goldFxSeg", "goldFx", renderGoldFx);
+  seg("rentSeg", "rent", renderRent);
+
+  renderAll();
+  window.addEventListener("resize", function(){
+    if (!hasEcharts) return;
+    Object.keys(charts).forEach(function(k){ charts[k].resize(); });
+  });
+  if (dark.addEventListener) dark.addEventListener("change", renderAll);
+})();
+</script>
+</body>
+</html>
