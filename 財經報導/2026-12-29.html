@@ -133,13 +133,13 @@
       <h3>Cash − 3M 價差</h3>
       <p class="hint">正數 = 現貨比三個月期貴（現貨緊）；負數 = 現貨較便宜。</p>
       <div class="chart" id="spreadChart" role="img" aria-label="銅與鋁 Cash 減 3M 價差圖"></div>
-      <div class="detail" id="spreadDetail">鋁 <b>+US$18／噸</b>（約 Rp331,740，0.33 條／噸）；銅 <b>−US$54／噸</b>。點柱子看說明。</div>
+      <div class="detail" id="spreadDetail">鋁 <b>+US$18／噸</b>（約 Rp332,388，0.33 條／噸）；銅 <b>−US$54／噸</b>。點柱子看說明。</div>
       <div class="explain">
         <h4>💡 Cash 跟 3M 差多少，是什麼意思？</h4>
         <p><b>先講白話：</b>Cash（現貨價）＝「現在馬上拿貨」的價格；3M（3 個月期貨價）＝「3 個月後交貨」的價格。</p>
         <p><b>① 3M 比 Cash 貴（正常，Contango 正價差）：</b>今天銅就是這樣，3M US$12,000 &gt; Cash US$11,946，貴 US$54。賣家幫你放倉庫 3 個月要付倉租、保險、利息，所以遠一點的本來就該貴一點，代表<b>現在不缺貨</b>。</p>
         <p><b>② Cash 比 3M 貴（不正常，Backwardation 逆價差）：</b>最新鋁就是這樣，Cash US$2,657 &gt; 3M US$2,639，貴 US$18。大家仍願多付一點<b>現在馬上拿到貨</b>，溢價由 US$101 崩到 18，擠倉鬆動；但庫存近 36 年低點，12/29 重開可能再擴大。</p>
-        <p><b>一句話記住：</b>3M 貴＝不缺貨（正常）；Cash 貴＝現在缺貨、大家搶貨（要警覺）。談價先問清楚用 Cash 還是 3M，一噸差約 Rp331,740（0.33 條）。</p>
+        <p><b>一句話記住：</b>3M 貴＝不缺貨（正常）；Cash 貴＝現在缺貨、大家搶貨（要警覺）。談價先問清楚用 Cash 還是 3M，一噸差約 Rp332,388（0.33 條）。</p>
         <p class="id"><b>Bahasa Indonesia:</b> Cash = harga ambil barang sekarang; 3M = harga kirim 3 bulan lagi. Kalau 3M lebih mahal (contango), itu normal karena biaya gudang, asuransi, dan bunga — stok cukup. Kalau Cash lebih mahal (backwardation), stok sekarang ketat dan orang berebut barang. Saat negosiasi, pastikan dulu pakai harga Cash atau 3M.</p>
       </div>
       <div class="explain" style="margin-top:12px">
@@ -347,14 +347,14 @@
     return "<tr><td>LME " + m.name + "（US$/噸）</td><td><b>" + fmt(m.today) + "</b></td><td>" + fmt(m.prev) +
       '</td><td class="' + cls + '">' + (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%</td></tr>";
   });
-  rows.push('<tr><td>COMEX 銅（US$/磅）</td><td><b>5.4550</b></td><td>5.4110</td><td class="up">+0.81%</td></tr>');
-  rows.push('<tr><td>USD/IDR 即期</td><td><b>Rp18,430</b></td><td>Rp18,436</td><td class="up">盾 +0.03%</td></tr>');
-  rows.push('<tr><td>USD/IDR JISDOR 12/23 最新</td><td><b>Rp18,442</b></td><td>Rp18,440</td><td>假期無新值，12/28 公布</td></tr>');
-  rows.push('<tr><td>國際金現貨（US$/盎司）</td><td><b>約 3,637</b></td><td>約 3,625</td><td class="up">約 +0.32%</td></tr>');
-  rows.push('<tr><td>Antam 金條 12/24（Rp/克）</td><td><b>Rp2,440,000</b></td><td>Rp2,430,000</td><td class="up">+0.41%</td></tr>');
-  rows.push('<tr><td>Antam 回購 12/24（Rp/克）</td><td><b>Rp2,166,000</b></td><td>Rp2,149,000</td><td>價差 Rp274,000</td></tr>');
+  rows.push('<tr><td>COMEX 銅（US$/磅）</td><td><b>5.3950</b></td><td>5.4550</td><td class="down">-1.10%</td></tr>');
+  rows.push('<tr><td>USD/IDR 即期</td><td><b>約 Rp18,466</b></td><td>Rp18,457</td><td class="down">盾 -0.20%（12/28）</td></tr>');
+  rows.push('<tr><td>USD/IDR JISDOR 12/28</td><td><b>Rp18,458</b></td><td>Rp18,442</td><td>盾貶約 0.09%</td></tr>');
+  rows.push('<tr><td>國際金現貨（US$/盎司）</td><td><b>3,601.08</b></td><td>3,590.04</td><td class="up">+0.3%（早盤）</td></tr>');
+  rows.push('<tr><td>Antam 金條 12/29（Rp/克）</td><td><b>Rp2,424,000</b></td><td>Rp2,442,000</td><td class="down">-Rp18,000</td></tr>');
+  rows.push('<tr><td>Antam 回購 12/29（Rp/克）</td><td><b>Rp2,148,000</b></td><td>Rp2,172,000</td><td>價差 Rp276,000</td></tr>');
   rows.push('<tr><td>銅 Cash − 3M（US$/噸）</td><td><b>−54</b></td><td>−68</td><td>3M 貴＝不缺貨</td></tr>');
-  rows.push('<tr><td>鋁 Cash − 3M（US$/噸）</td><td><b>+18</b></td><td>+101</td><td>約 Rp331,740（0.33 條）</td></tr>');
+  rows.push('<tr><td>鋁 Cash − 3M（US$/噸）</td><td><b>+18</b></td><td>+101</td><td>約 Rp332,388（0.33 條）</td></tr>');
   document.getElementById("tableBody").innerHTML = rows.join("");
 
   /* ---------- echarts ---------- */
@@ -437,7 +437,7 @@
     var c = colors();
     var data = [
       {name:"銅 Cash − 3M", value:-54, note:"3M 比現貨貴 US$54/噸，正常正價差，近月相對不缺貨。"},
-      {name:"鋁 Cash − 3M", value:18, note:"現貨比三個月期貴 US$18/噸，約 Rp331,740（0.33 條）/噸，由昨天 US$101 崩跌，擠倉鬆動，報價仍先確認 Cash 還是 3M。"}
+      {name:"鋁 Cash − 3M", value:18, note:"現貨比三個月期貴 US$18/噸，約 Rp332,388（0.33 條）/噸，由昨天 US$101 崩跌，擠倉鬆動，報價仍先確認 Cash 還是 3M。"}
     ];
     var opt = base(c);
     opt.grid.top = 30;
@@ -472,11 +472,11 @@
     if (!hasEcharts) return;
     var data = isGold ? [
       {name:"Antam 回購", value:2148000, note:"賣回給 Antam Rp2,148,000/克（12/29 跌 Rp24,000）。"},
-      {name:"Antam 金條", value:2424000, note:"Rp2,442,000/克；與回購價差 Rp270,000/克。"},
+      {name:"Antam 金條", value:2424000, note:"Rp2,424,000/克；與回購價差 Rp276,000/克。"},
       {name:"Antam 前一日", value:2440000, note:"12/24 Rp2,440,000/克，buyback Rp2,166,000/克。"}
     ] : [
       {name:"即期匯率", value:18466, note:"12/29 清晨約 Rp18,466/美元（單一來源）；盾貶對賣美元有利、用盾買美元不利。"},
-      {name:"JISDOR 12/23", value:18458, note:"央行參考匯率最新 Rp18,442，假期無新值，12/28 公布。"},
+      {name:"JISDOR 12/28", value:18458, note:"央行參考匯率 12/28 Rp18,458，今天的值下午公布。"},
       {name:"離岸指示", value:18420, note:"離岸薄量約 Rp18,420，單一來源非官方，以你的銀行即時報價為準。"}
     ];
     var opt = base(c);
