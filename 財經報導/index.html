@@ -105,17 +105,17 @@
 </head>
 <body>
 <main>
-  <p class="date">2026年12月31日 星期四 08:00 WIB</p><p class="note">價格口徑：2026年12月30日 星期三 LME 官方結算（Cash 與 3M 同口徑；昨日 3M 用 17:00 GMT 報價，今日已更正基準，詳見內文）</p>
-  <h1>銅守高檔，鋁尾盤續跌，<br>盾三創歷史最弱</h1>
-  <p class="lead">LME 銅 Cash <b>US$11,985／噸</b>（+0.49%）、3M <b>US$12,016.50</b>；鋁 Cash <b>US$2,538／噸</b>（-0.86%）、溢價只剩 <b>+US$6／噸</b>，尾盤 3M 跌至 US$2,499；JISDOR <b>Rp18,495</b> 連三日創最弱；Antam 金條 <b>Rp2,412,000／克</b>。</p>
+  <p class="date">2027年1月1日 星期五 08:00 WIB</p><p class="note">價格口徑：2026年12月31日 星期四 LME 官方結算（Cash 與 3M 同口徑；Cash 多來源一致，3M 單一來源待確認，詳見內文）</p>
+  <h1>美國銅關稅今天生效，<br>銅現貨貴 US$180</h1>
+  <p class="lead">LME 銅 Cash <b>US$12,280／噸</b>（+2.46%）、3M <b>US$12,100</b>，Cash−3M 翻成 <b>+US$180／噸</b>；COMEX 銅 <b>US$5.9815／磅（+10.11%）</b>；鋁 Cash <b>US$2,485／噸</b>（-2.09%）；JISDOR <b>Rp18,491</b>；Antam 金條 <b>Rp2,427,000／克</b>。</p>
   <p class="note">漲跌顏色依台股習慣：紅漲、綠跌。盾金額記法：Rp1,000,000 = 1 條。</p>
 
   <div class="kpis" id="kpis"></div>
 
-  <div class="warn"><b>⚠ 口徑更正＋鋁價差接近零：</b>昨日 3M 用 17:00 GMT 尾盤價，官方結算 12/29 銅 3M 是 US$11,995、鋁 3M 是 US$2,560，今日起 Cash 與 3M 都用官方結算同口徑。鋁 Cash 比 3M 貴 <b>US$6／噸</b>，約 <b>Rp110,934／噸（約 0.11 條）</b>；銅 Cash 比 3M 便宜 US$31.50（正常）。報價仍先確認供應商用 <b>Cash 還是 3M</b>。</div>
+  <div class="warn"><b>⚠ 銅價差一夜翻正：</b>美國精煉銅 15% 關稅今天生效，銅 Cash 比 3M 貴 <b>US$180／噸</b>，約 <b>Rp3,325,680／噸（約 3.33 條）</b>，昨天還是便宜 US$31.50。鋁 Cash 比 3M 貴 US$19.50（約 Rp360,282，0.36 條）。報價務必先確認供應商用 <b>Cash 還是 3M</b>、有效期多久。</div>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB｜價格：12月30日 星期三</p><h2>金屬價格</h2>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB｜價格：12月31日 星期四</p><h2>金屬價格</h2>
     <p class="sec-sub">LME 官方／結算價，前一日 vs 今日（US$／噸）</p>
     <div class="card">
       <h3>銅與鋁：前一日 vs 今日</h3>
@@ -133,27 +133,27 @@
       <h3>Cash − 3M 價差</h3>
       <p class="hint">正數 = 現貨比三個月期貴（現貨緊）；負數 = 現貨較便宜。</p>
       <div class="chart" id="spreadChart" role="img" aria-label="銅與鋁 Cash 減 3M 價差圖"></div>
-      <div class="detail" id="spreadDetail">鋁 <b>+US$6／噸</b>（約 Rp110,934，0.11 條／噸）；銅 <b>-US$31.50／噸</b>。點柱子看說明。</div>
+      <div class="detail" id="spreadDetail">銅 <b>+US$180／噸</b>（約 Rp3,325,680，3.33 條／噸）；鋁 <b>+US$19.50／噸</b>。點柱子看說明。</div>
       <div class="explain">
         <h4>💡 Cash 跟 3M 差多少，是什麼意思？</h4>
         <p><b>先講白話：</b>Cash（現貨價）＝「現在馬上拿貨」的價格；3M（3 個月期貨價）＝「3 個月後交貨」的價格。</p>
-        <p><b>① 3M 比 Cash 貴（正常，Contango 正價差）：</b>賣家幫你放倉庫 3 個月要付倉租、保險、利息，所以遠一點的本來就該貴一點，代表<b>現在不缺貨</b>。12/30 銅就是這樣：3M US$12,016.50 &gt; Cash US$11,985，貴 US$31.50。</p>
-        <p><b>② Cash 比 3M 貴（不正常，Backwardation 逆價差）：</b>12/30 鋁 Cash US$2,538 &gt; 3M US$2,532，只貴 US$6。溢價由 11 月逾 US$400 崩到幾乎貼平，中東冶煉廠提前復產，擠倉解除、過剩預期浮現。</p>
-        <p><b>一句話記住：</b>3M 貴＝不缺貨（正常）；Cash 貴＝現在缺貨、大家搶貨（要警覺）。談價先問清楚用 Cash 還是 3M，鋁一噸差約 Rp110,934（0.11 條）。</p>
+        <p><b>① 3M 比 Cash 貴（正常，Contango 正價差）：</b>賣家幫你放倉庫 3 個月要付倉租、保險、利息，所以遠一點的本來就該貴一點，代表<b>現在不缺貨</b>。12/30 銅就是這樣（3M 貴 US$31.50），但 12/31 已翻成 Cash 貴。</p>
+        <p><b>② Cash 比 3M 貴（不正常，Backwardation 逆價差）：</b>12/31 銅 Cash US$12,280 &gt; 3M US$12,100，貴 US$180，美國關稅使現貨被搶；鋁 Cash US$2,485 &gt; 3M US$2,465.50，貴 US$19.50，溢價由逾 US$400 崩落後小幅回升。</p>
+        <p><b>一句話記住：</b>3M 貴＝不缺貨（正常）；Cash 貴＝現在缺貨、大家搶貨（要警覺）。談價先問清楚用 Cash 還是 3M，銅一噸差約 Rp3,325,680（3.33 條）。</p>
         <p class="id"><b>Bahasa Indonesia:</b> Cash = harga ambil barang sekarang; 3M = harga kirim 3 bulan lagi. Kalau 3M lebih mahal (contango), itu normal karena biaya gudang, asuransi, dan bunga — stok cukup. Kalau Cash lebih mahal (backwardation), stok sekarang ketat dan orang berebut barang. Saat negosiasi, pastikan dulu pakai harga Cash atau 3M.</p>
       </div>
       <div class="explain" style="margin-top:12px">
-        <h4>📰 銅鋁為什麼這樣走？（2026年12月30–31日國際新聞）</h4>
-        <p><b>銅守高檔：Cash US$11,985／噸（+0.49%），尾盤 3M US$11,986.50。</b>Los Bronces（洛斯布朗塞斯）停產至 2027-01-15；洋山溢價紀錄 US$550／噸，中國現貨極緊。COMEX 銅 1 月合約 12/30 結算 US$5.4325／磅（+0.86%，換月）。</p>
-        <p><b>鋁續跌：Cash US$2,538／噸（-0.86%），尾盤 3M 跌至 US$2,499（-2%）。</b>EGA Al Taweelah 年產 150 萬噸冶煉廠提前全面復產，溢價只剩 +US$6。聯準會紀要偏鷹、Brent 結算 US$87.03／桶（-2.62%）。</p>
-        <p class="id">查證：價格多來源一致；官方結算與尾盤時點不同已並列，影響為市場分析，非保證。原文：<a href="https://www.brecorder.com/news/40456031" target="_blank" rel="noopener">Reuters：鋁新低與中東復產</a>｜<a href="https://www.westmetall.com/en/markdaten.php/en/home.html?action=table&amp;field=LME_Cu_cash" target="_blank" rel="noopener">Westmetall：LME 銅官方結算</a>｜<a href="https://www.straitstimes.com/business/economy/us-fed-minutes-show-strong-lean-to-more-rate-hikes-heightened-inflation-concern" target="_blank" rel="noopener">Reuters：聯準會紀要</a></p>
+        <h4>📰 銅鋁為什麼這樣走？（2026年12月31日–2027年1月1日國際新聞）</h4>
+        <p><b>銅暴漲：Cash US$12,280／噸（+2.46%），盤中 3M 一度破 US$13,000。</b>美國對精煉銅進口課 15% 關稅 1/1 生效、2028 年升至 30%（銅礦與廢銅不課）；COMEX 銅一月合約結算 US$5.9815／磅（+10.11%）。中國 PMI 49.5 需求仍弱，是拉鋸另一邊。</p>
+        <p><b>鋁續跌：Cash US$2,485／噸（-2.09%）。</b>中東復產＋2027 過剩預期（機構預測），溢價 +US$19.50；Brent 約 US$90.3／桶大漲，美元指數約 107.5。</p>
+        <p class="id">查證：Cash 多來源一致，3M 單一來源待確認；影響為市場分析，非保證。原文：<a href="https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/" target="_blank" rel="noopener">Reuters：美國銅關稅</a>｜<a href="https://www.metalmetre.com/" target="_blank" rel="noopener">Metalmetre：LME 官方結算</a>｜<a href="https://www.morningstar.com/news/dow-jones/202612313363/comex-copper-ends-the-year-624-higher-at-59815-data-talk" target="_blank" rel="noopener">Dow Jones：COMEX 結算</a></p>
       </div>
     </div>
   </section>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB｜價格：12月30日 星期三</p><h2>黃金與匯率</h2>
-    <p class="sec-sub">國際金現貨約 US$3,521／盎司（12/31 早盤，約 -0.59%）；Antam Rp2,412,000／克。</p>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB｜價格：12月31日 星期四</p><h2>黃金與匯率</h2>
+    <p class="sec-sub">國際金現貨約 US$3,577／盎司（12/31，約 +1.44%）；Antam Rp2,427,000／克（1/1 今早）。</p>
     <div class="card">
       <h3 id="goldFxTitle">印尼本地金價（Rp／克）</h3>
       <p class="hint">切換看黃金或匯率，兩者單位不同，分開看才準。</p>
@@ -162,12 +162,12 @@
         <button data-v="fx" aria-pressed="false">匯率 USD/IDR</button>
       </div>
       <div class="chart" id="goldFxChart" role="img" aria-label="黃金與匯率柱狀圖"></div>
-      <div class="detail" id="goldFxDetail">Antam 金條 <b>Rp2,412,000／克</b>（12/31 跌 Rp2,000），回購價 Rp2,113,000／克，買賣價差 Rp299,000／克。點柱子看細節；切換上方按鈕看匯率。</div>
+      <div class="detail" id="goldFxDetail">Antam 金條 <b>Rp2,427,000／克</b>（1/1 漲 Rp2,000），回購價 Rp2,143,000／克，買賣價差 Rp284,000／克。點柱子看細節；切換上方按鈕看匯率。</div>
     </div>
   </section>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB</p><h2>本地租金行情</h2>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB</p><h2>本地租金行情</h2>
     <p class="sec-sub">Cikarang／Meikarta 一帶（單位：條，1 條 = Rp1,000,000）</p>
     <div class="card">
       <h3>租金比較</h3>
@@ -214,8 +214,8 @@
   </section>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB｜12月30日 星期三官方結算</p><h2>數字總表</h2>
-    <p class="sec-sub">12 月 30 日價格，一表看完</p>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB｜12月31日 星期四官方結算</p><h2>數字總表</h2>
+    <p class="sec-sub">12 月 31 日價格，一表看完</p>
     <div class="card">
       <table>
         <thead><tr><th>項目</th><th>今日</th><th>前一日</th><th>漲跌</th></tr></thead>
@@ -225,38 +225,38 @@
   </section>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB</p><h2>今日要聞</h2>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB</p><h2>今日要聞</h2>
     <p class="sec-sub">點標題可展開／收起全文，每則附原文與查證狀態</p>
-    <div class="card"><details class="news-item"><summary>印尼財經｜IHSG 最後交易日反彈 0.60%，收 5,151.49 點</summary><p>全年仍跌 40.42%；外資全年淨賣超各來源口徑不一（約 Rp103.94–105.01 兆），引用須註口徑。</p><p>查證：已核對，口徑差異並列｜<a href="https://www.bareksa.com/berita/saham/2026-12-30/ihsg-tutup-2026-di-5151-ini-rapor-lengkap-pasar-modal" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼財經｜JISDOR Rp18,495 連三日歷史最弱</summary><p>即期收 Rp18,489，盤中觸 Rp18,501；今早離岸 NDF Rp18,515。</p><p>查證：已核對，NDF 為晨間報價｜<a href="https://www.industry.co.id/read/161452/kurs-dolar-hari-ini-31-desember-2026-rupiah-rp18-515-di-ndf-jisdor-kemarin-rp18-495" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼財經｜能源補貼估膨脹至 Rp850–900 兆</summary><p>Bahlil Lahadalia（巴赫利爾・拉哈達利亞）12/30 在 Jakarta（雅加達）表示研議 2027 年補貼油價；金額為部長估計、非最終結算。</p><p>查證：說法已核對，金額為估計｜<a href="https://validnews.id/ekonomi/2026/12/30/subsidi-energi-bengkak-ke-rp900-t-bahlil-kaji-penyesuaian-harga-bbm-164000546" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜國會再催任命正式農業部長，空缺 19 天</summary><p>Komisi IV DPR（國會第四委員會）12/30 在 Jakarta（雅加達）催促；人選未公布，傳聞未證實。</p><p>查證：多來源一致，人選未定｜<a href="https://satujam.com/komisi-iv-dpr-desak-mentan-definitif" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜KPU／Bawaslu 遴選今日開放報名</summary><p>11 人小組篩選 KPU（選舉委員會）14 名、Bawaslu（選舉監督機構）10 名候選人，實際以今日官網公告為準。</p><p>查證：多來源一致｜<a href="https://faktakalbar.id/berita/pendaftaran-calon-anggota-kpu-dan-bawaslu-periode-20272032-segera-dibuka" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜總統關切古巴 41 名印尼公民</summary><p>外長 12/30 在 Jakarta（雅加達）Istana Merdeka（默迪卡宮）報告全數平安，Havana（哈瓦那）使館一級戒備。</p><p>查證：多來源一致，含官方說明｜<a href="https://www.ntvnews.id/news/01133068/prabowo-minta-laporan-kondisi-41-wni-di-kuba-menlu-siapkan-skenario-evakuasi" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜國營企業至 2030 年投資承諾 Rp9,600 兆</summary><p>副總統 12/30 在 Jakarta（雅加達）彙整 Pertamina、PLN 等潛在投資；為宣示計畫、非已實現，期間口徑不同不可直接相加。</p><p>查證：多來源一致，金額為計畫｜<a href="https://kabar18.com/apa-arti-komitmen-investasi-bumn-rp-9600-triliun-di-jakarta" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜Zero ODOL 明日全國上路</summary><p>2027-01-01 起嚴禁貨車超尺寸超載，行進間秤重＋電子執法；對 Cikarang（芝卡朗）工業區物流有直接影響，效益數字為政府推估。</p><p>查證：官方來源，效益為預測｜<a href="https://kemenkoinfra.go.id/detailpost/zero-odol-diberlakukan-per-1-januari-2027-menko-ahy-efisiensi-tidak-boleh-mengorbankan-keselamatan" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜稅務法院改隸最高法院，今日移交期限</summary><p>Perpres 134/2026 將組織行政移交 Mahkamah Agung（最高法院）；審理程序不變，不影響稅率與申報。</p><p>查證：多來源一致｜<a href="https://www.ibtimes.co.id/administrasi-pengadilan-pajak-ma-ke-101197" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜台股收復 39,000 點，收 39,075.91 點</summary><p>+0.78%，台積電收 2,175 元；12/31 為 2026 年最後交易日，元旦休市。</p><p>查證：已核對，多來源一致｜<a href="https://www.cna.com.tw/news/afe/202612300121.aspx" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜MyData 資安事件，近 46 萬戶疑遭不當存取</summary><p>458,986 戶戶籍資料可能遭不當讀取，不含信用卡／銀行帳戶；數發部提醒不會用簡訊或 email 通知。</p><p>查證：已核對，含官方來源｜<a href="https://www.cna.com.tw/news/afe/202612300074.aspx" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜輝達增資台灣 15 億元，鴻海緯創擴大美國</summary><p>經濟部 12/30 通過 11 件投資案，AI 與非中供應鏈投資推進。</p><p>查證：已核對，多來源一致｜<a href="https://udn.com/news/story/7238/9971528" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜國發會：明年 AI 兩大變數</summary><p>出口管制趨嚴與循環融資成本上升；台灣先進製程與供應鏈優勢仍在，屬展望分析。</p><p>查證：單一來源，展望非保證｜<a href="https://udn.com/news/story/7240/9971030" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜中東最大鋁冶煉廠提前全面復產</summary><p>EGA Al Taweelah 年產 150 萬噸復產，鋁溢價崩至 +US$6，尾盤 3M US$2,499；2027 過剩為機構預測。</p><p>查證：已核對，過剩為預測｜<a href="https://www.brecorder.com/news/40456031" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜Los Bronces 停產至 1/15，洋山溢價紀錄</summary><p>停產延長、洋山溢價 US$550／噸、SHFE 庫存低於 50,000 噸，銅現貨仍緊。</p><p>查證：已核對，延長單一來源待確認｜<a href="https://www.admis.com/gold-rangebound-ahead-of-minutes/" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜聯準會紀要偏鷹，Brent 跌至 US$87.03</summary><p>幾乎所有官員認為 2027 年再升息可能適當；油價因美國庫存增加下跌。</p><p>查證：已核對｜<a href="https://www.straitstimes.com/business/economy/us-fed-minutes-show-strong-lean-to-more-rate-hikes-heightened-inflation-concern" target="_blank" rel="noopener">原文連結</a></p></details></div>
+    <div class="card"><details class="news-item"><summary>印尼財經｜IHSG 全年重挫 40.42%，收 5,151.49 點</summary><p>35 個全球股市中表現最差；市值數字各來源不一致，引用須註來源。</p><p>查證：多來源一致，市值口徑差異並列｜<a href="https://investor.id/market/467808/bursa-indonesia-tutup-tahun-dengan-raport-merah" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼財經｜盾以史上最弱收年，政府央行守購買力</summary><p>12 月基準利率升至 6.25%，外匯存底 1,479 億美元；即期收 Rp18,476、JISDOR Rp18,491。</p><p>查證：多來源一致，含官方稿｜<a href="https://ekon.go.id/unduh/publikasi/7326/jaga-stabilitas-rupiah-pemerintah-terus-perkuat-bauran-kebijakan-dan-ketahanan-ekonomi-domestik" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼財經｜能源補貼估 Rp850–900 兆，油價檢討中</summary><p>Bahlil Lahadalia（巴赫利爾・拉哈達利亞）在 Jakarta（雅加達）表示結果不會太久公布；金額為部長估計、非最終結算。</p><p>查證：多來源一致，金額為估計｜<a href="https://investor.id/business/467701/soal-harga-bbm-bersubsidi-bahlil-tunggu-tidak-lama-lagi-akan-diumumkan" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜農業部長空缺第 20 天，人選未公布</summary><p>Zulkifli Hasan（祖爾基弗里・哈桑）12/31 在 Jakarta（雅加達）談繼任條件；媒體點名僅屬推測。</p><p>查證：多來源一致，候選人名未證實｜<a href="https://www.perspektiflampung.com/zulhas-kriteria-pengganti-menteri-pertanian" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜KPU／Bawaslu 遴選 1/7–1/18 線上報名</summary><p>送總統 KPU 14 人、Bawaslu 10 人，國會再選出 7 人與 5 人，現任任期至 2027-04-12。</p><p>查證：多來源一致｜<a href="https://www.bloombergtechnoz.com/detail-news/132077/pendaftaran-calon-anggota-kpu-dan-bawaslu-dimulai-7-januari-depan" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼政治｜總統府 2027 新年訊息，呼籲團結互助</summary><p>Prasetyo Hadi（普拉塞蒂約・哈迪）12/31 代表總統致詞，說明假期交通與民生供應；無新政策。</p><p>查證：多來源一致｜<a href="https://www.ntvnews.id/news/01133230/istana-ucapkan-selamat-tahun-baru-2027-ajak-masyarakat-jaga-ketertiban-dan-kepedulian-pada-sesama" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜Zero ODOL 今天上路，12 港拒超載卡車</summary><p>Merak（梅拉克）、Tanjung Priok（丹戎不碌）等港口拒絕超載；超尺寸整改至 6/30。對 Cikarang（芝卡朗）出貨須按核定載重。</p><p>查證：多來源一致｜<a href="https://nusantaranewscenter.com/berita/zero-odol-nasional-berlaku-mulai-1-januari-2027-truk-kelebihan-muatan-ditolak-di-12-pelabuhan-prioritas" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜稅務法院改隸最高法院，一元化完成</summary><p>Perpres 134/2026 移交 Mahkamah Agung（最高法院）；審理程序不變，不影響稅率與申報。</p><p>查證：多來源一致，含官方｜<a href="https://marinews.mahkamahagung.go.id/serba-serbi/resmi-satu-atap-dengan-ma-ini-arah-baru-pengadilan-pajak-0bD4" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>印尼發展｜IEU-CEPA 今天生效，90.4% 稅目零關稅</summary><p>接替歐盟 GSP；出口商須登記為註冊出口商才能自製原產地聲明。</p><p>查證：多來源一致｜<a href="https://www.trtindonesia.com/article/9e07169d60e6" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜台股封關收黑 38,835.27 點，全年漲 34.08%</summary><p>台積電收 2,150 元，外資賣超約 214.71 億元；全年漲 9,871.67 點創紀錄。</p><p>查證：多來源一致｜<a href="https://www.ctee.com.tw/news/20261231701243-430201" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜2027 總預算未審完，總統籲速審</summary><p>兒少成長津貼規劃每人每月 5,000 元；普發現金 1 萬元經費已同意先行動支。</p><p>查證：多來源一致，政黨主張並列｜<a href="https://www.ydn.com.tw/tw/News/ugC_News_Detail.aspx?ID=653906" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜元旦升旗「守護和平，你我一起」</summary><p>總統府大開放辦國防產業特展，展示無人機、無人艇等裝備。</p><p>查證：已核對｜<a href="https://www.ctee.com.tw/news/20270101700049-430101" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>台灣｜最低工資月薪升至 30,900 元</summary><p>時薪 205 元，約 261 萬名勞工受惠，勞保加就保費率升至 13%。</p><p>查證：多來源一致｜<a href="https://www.cw.com.tw/article/5145988" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜美國精煉銅 15% 關稅今天生效</summary><p>2028 年升至 30%，銅礦與廢銅不課；精煉銅被留在美國為機構分析，非事實。</p><p>查證：多來源一致，影響為分析｜<a href="https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜中國 PMI 49.5 連三月低於 50</summary><p>新訂單 49.3，需求不足與關稅供應緊張拉鋸。</p><p>查證：多來源引述國家統計局｜<a href="https://capitaltimes.asia/economy/growth-inflation/china-december-pmi-49-5-price-gauges-small-firms/" target="_blank" rel="noopener">原文連結</a></p></details><details class="news-item"><summary>供應｜鋁逼倉瓦解，市場看 2027 過剩</summary><p>溢價 +US$19.50，ING 預測 2027 過剩約 0.6Mt 為機構預測，庫存仍近數十年低位。</p><p>查證：多來源一致，過剩為預測｜<a href="https://www.miningsee.eu/aluminium-slides-to-18-month-low-as-lme-squeeze-unwinds-and-surplus-fears-build/" target="_blank" rel="noopener">原文連結</a></p></details></div>
   </section>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB</p><h2>女媧模式・名人思維</h2>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB</p><h2>女媧模式・名人思維</h2>
     <p class="sec-sub">每天一位名人，一句名言原文＋中文，用他的思維看今天簡報</p>
     <div class="card"><div class="explain" style="margin-top:0">
-      <h4>Warren Buffett（華倫・巴菲特）</h4>
-      <p style="font-size:19px"><b>"Price is what you pay. Value is what you get."</b></p>
-      <p style="font-size:17px"><b>「價格是你付出的，價值是你得到的。」</b></p>
-      <p><b>思維模型：</b>不要只看標價漲跌，要問付這個價能換到什麼確定性、風險與現金流；價格與價值的差距就是安全邊際。</p>
-      <p><b>用在今天：</b>鋁溢價只剩 +US$6、銅 3M 比 Cash 貴 US$31.50、盾創最弱——報價時別只追當日價格，先確認 Cash／3M 口徑、交期與匯率鎖定，付的每一盾都要換到確定性。</p>
+      <h4>Howard Marks（霍華・馬克斯）</h4>
+      <p style="font-size:19px"><b>"You can't predict. You can prepare."</b></p>
+      <p style="font-size:17px"><b>「你無法預測，但你可以做好準備。」</b></p>
+      <p><b>思維模型：</b>未來不可預測，重點不是猜對方向，而是事先想好各種情境下自己都不會受重傷——留緩衝、定規則、控制下檔風險。</p>
+      <p><b>用在今天：</b>銅關稅一夜讓 Cash−3M 由 -US$31.50 翻成 +US$180，沒人能預測這種跳變；能準備的是報價口徑先講清、有效期縮短、庫存與匯率留緩衝。</p>
     </div></div>
   </section>
 
   <section>
-    <p class="sec-date">2026年12月31日 星期四 08:00 WIB</p><h2>來源</h2>
+    <p class="sec-date">2027年1月1日 星期五 08:00 WIB</p><h2>來源</h2>
     <div class="card sources">
       <ul style="margin:0;padding-left:18px">
-        <li>LME 銅官方結算（Westmetall）：<a href="https://www.westmetall.com/en/markdaten.php/en/home.html?action=table&amp;field=LME_Cu_cash" target="_blank" rel="noopener">westmetall.com</a></li>
+        <li>LME 官方結算（Metalmetre）：<a href="https://www.metalmetre.com/" target="_blank" rel="noopener">metalmetre.com</a></li>
         <li>LME 鋁表（Westmetall）：<a href="https://www.westmetall.com/en/markdaten.php?action=table&amp;field=LME_Al_stock" target="_blank" rel="noopener">westmetall.com</a></li>
-        <li>鋁新低與中東復產（Reuters 轉載）：<a href="https://www.brecorder.com/news/40456031" target="_blank" rel="noopener">brecorder.com</a></li>
-        <li>COMEX 銅結算（Dow Jones）：<a href="https://www.morningstar.com/news/dow-jones/202612303713/comex-copper-settles-086-higher-at-54325-data-talk" target="_blank" rel="noopener">morningstar.com</a></li>
-        <li>JISDOR 連三日最弱：<a href="https://www.industry.co.id/read/161452/kurs-dolar-hari-ini-31-desember-2026-rupiah-rp18-515-di-ndf-jisdor-kemarin-rp18-495" target="_blank" rel="noopener">industry.co.id</a></li>
-        <li>Antam 金價 12/31 下跌：<a href="https://www.fxstreet-id.com/news/emas-antam-hari-ini-31-desember-harganya-turun-rp2000-menjadi-rp2412000-terendah-baru-2026-202612310011" target="_blank" rel="noopener">fxstreet-id.com</a></li>
+        <li>美國銅關稅（Reuters）：<a href="https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/" target="_blank" rel="noopener">reuters.com</a></li>
+        <li>COMEX 銅結算（Dow Jones）：<a href="https://www.morningstar.com/news/dow-jones/202612313363/comex-copper-ends-the-year-624-higher-at-59815-data-talk" target="_blank" rel="noopener">morningstar.com</a></li>
+        <li>盾收年與 JISDOR：<a href="https://www.beritatren.com/nasional/rupiah-tutup-tahun-menguat-tipis-ke-rp18-476-jisdor-bank-indonesia-rp18-491-per-dolar-as/" target="_blank" rel="noopener">beritatren.com</a></li>
+        <li>Antam 金價 1/1 上漲：<a href="https://jawawa.id/newsitem/antam-gold-priced-at-rp2-427-million-per-gram-on-the-first-day-of-2027-1798764664" target="_blank" rel="noopener">jawawa.id</a></li>
       </ul>
     </div>
   </section>
 
-  <p class="disclaimer">本頁為 2026 年 12 月 31 日簡報，價格為 12 月 30 日 LME 官方結算（Cash 與 3M 同口徑），每日 08:00 同步更新。內容僅供參考，不構成投資建議；交易與報價請以供應商及官方即時報價為準。</p>
+  <p class="disclaimer">本頁為 2027 年 1 月 1 日簡報，價格為 12 月 31 日 LME 官方結算（Cash 與 3M 同口徑），每日 08:00 同步更新。內容僅供參考，不構成投資建議；交易與報價請以供應商及官方即時報價為準。</p>
 
 <div class="rent-pop" id="rentPop" role="dialog" aria-modal="true" aria-labelledby="rentPopTitle">
   <div class="rent-pop-card">
@@ -272,22 +272,22 @@
   var fmt = function(n){ return n.toLocaleString("en-US"); };
   var dark = window.matchMedia("(prefers-color-scheme: dark)");
 
-  /* ---------- data (2026-12-31 briefing, 12/30 prices) ---------- */
+  /* ---------- data (2027-01-01 briefing, 12/31 prices) ---------- */
   var metals = [
-    {key:"copper",    name:"銅 Cash",  today:11985, prev:11926, pct:0.49},
-    {key:"copper",    name:"銅 3M",    today:12016.5, prev:11995, pct:0.18},
-    {key:"aluminium", name:"鋁 Cash",  today: 2538, prev: 2560, pct:-0.86},
-    {key:"aluminium", name:"鋁 3M",    today: 2532, prev: 2560, pct:-1.09}
+    {key:"copper",    name:"銅 Cash",  today:12280, prev:11985, pct:2.46},
+    {key:"copper",    name:"銅 3M",    today:12100, prev:12016.5, pct:0.69},
+    {key:"aluminium", name:"鋁 Cash",  today: 2485, prev: 2538, pct:-2.09},
+    {key:"aluminium", name:"鋁 3M",    today: 2465.5, prev: 2532, pct:-2.63}
   ];
   var kpis = [
-    {label:"LME 銅 Cash", val:"11,985", unit:"US$/噸", pct:0.49, prev:"12/29 官方 11,926"},
-    {label:"LME 銅 3M", val:"12,016.50", unit:"US$/噸", pct:0.18, prev:"3M 貴 US$31.50"},
-    {label:"LME 鋁 Cash", val:"2,538", unit:"US$/噸", pct:-0.86, prev:"12/29 官方 2,560"},
-    {label:"LME 鋁 3M", val:"2,532", unit:"US$/噸", pct:-1.09, prev:"溢價 +US$6／噸，尾盤 2,499"},
-    {label:"COMEX 銅", val:"5.4325", unit:"US$/磅", pct:0.86, prev:"12/30 一月合約結算"},
-    {label:"USD/IDR 即期", val:"Rp18,489", unit:"", pct:-0.14, pctText:"盾 -0.14%（12/30）", prev:"JISDOR 12/30 Rp18,495"},
-    {label:"國際金價", val:"約 3,521", unit:"US$/盎司", pct:-0.59, pctText:"約 -0.59%", prev:"現貨 12/31 早盤"},
-    {label:"Antam 金條", val:"Rp2,412,000", unit:"/克", pct:-0.08, prev:"12/31 跌2,000 · 回購 Rp2,113,000"}
+    {label:"LME 銅 Cash", val:"12,280", unit:"US$/噸", pct:2.46, prev:"12/30 官方 11,985"},
+    {label:"LME 銅 3M", val:"12,100", unit:"US$/噸", pct:0.69, prev:"Cash 貴 US$180"},
+    {label:"LME 鋁 Cash", val:"2,485", unit:"US$/噸", pct:-2.09, prev:"12/30 官方 2,538"},
+    {label:"LME 鋁 3M", val:"2,465.50", unit:"US$/噸", pct:-2.63, prev:"溢價 +US$19.50／噸"},
+    {label:"COMEX 銅", val:"5.9815", unit:"US$/磅", pct:10.11, prev:"12/31 一月合約結算"},
+    {label:"USD/IDR 即期", val:"Rp18,476", unit:"", pct:0.07, pctText:"盾 +0.07%（12/31）", prev:"JISDOR 12/31 Rp18,491"},
+    {label:"國際金價", val:"約 3,577", unit:"US$/盎司", pct:1.44, pctText:"約 +1.44%", prev:"現貨 12/31"},
+    {label:"Antam 金條", val:"Rp2,427,000", unit:"/克", pct:0.08, prev:"1/1 漲2,000 · 回購 Rp2,143,000"}
   ];
   var rents = [
     {name:"Orange County 一房刊登", type:"apartment", tiao:45, mine:false, note:"Orange County Tower Irvine，1 房 41 m² 全家具，Rp45,000,000／年（45 條）。比對照價貴 5 條：社區定位、全配、近交流道"},
@@ -347,14 +347,14 @@
     return "<tr><td>LME " + m.name + "（US$/噸）</td><td><b>" + fmt(m.today) + "</b></td><td>" + fmt(m.prev) +
       '</td><td class="' + cls + '">' + (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%</td></tr>";
   });
-  rows.push('<tr><td>COMEX 銅一月合約（US$/磅）</td><td><b>5.4325</b></td><td>約 5.3860</td><td class="up">+0.86%（換月）</td></tr>');
-  rows.push('<tr><td>USD/IDR 即期 12/30</td><td><b>Rp18,489</b></td><td>Rp18,464</td><td class="down">盾 -0.14%</td></tr>');
-  rows.push('<tr><td>USD/IDR JISDOR 12/30</td><td><b>Rp18,495</b></td><td>Rp18,487</td><td>盾貶約 0.04%，連三日最弱</td></tr>');
-  rows.push('<tr><td>國際金現貨（US$/盎司）</td><td><b>約 3,521</b></td><td>3,541.93</td><td class="down">約 -0.59%（12/31 早盤）</td></tr>');
-  rows.push('<tr><td>Antam 金條 12/31（Rp/克）</td><td><b>Rp2,412,000</b></td><td>Rp2,414,000</td><td class="down">-Rp2,000</td></tr>');
-  rows.push('<tr><td>Antam 回購 12/31（Rp/克）</td><td><b>Rp2,113,000</b></td><td>Rp2,120,000</td><td>價差 Rp299,000</td></tr>');
-  rows.push('<tr><td>銅 Cash − 3M（US$/噸）</td><td><b>−31.50</b></td><td>−69</td><td>3M 貴＝不缺貨（官方口徑）</td></tr>');
-  rows.push('<tr><td>鋁 Cash − 3M（US$/噸）</td><td><b>+6</b></td><td>0</td><td>約 Rp110,934（0.11 條）</td></tr>');
+  rows.push('<tr><td>COMEX 銅一月合約（US$/磅）</td><td><b>5.9815</b></td><td>5.4325</td><td class="up">+10.11%</td></tr>');
+  rows.push('<tr><td>USD/IDR 即期 12/31</td><td><b>Rp18,476</b></td><td>Rp18,489</td><td class="up">盾 +0.07%</td></tr>');
+  rows.push('<tr><td>USD/IDR JISDOR 12/31</td><td><b>Rp18,491</b></td><td>Rp18,495</td><td>盾小升，1/1 假日無新值</td></tr>');
+  rows.push('<tr><td>國際金現貨（US$/盎司）</td><td><b>約 3,577</b></td><td>約 3,521</td><td class="up">約 +1.44%（12/31）</td></tr>');
+  rows.push('<tr><td>Antam 金條 1/1（Rp/克）</td><td><b>Rp2,427,000</b></td><td>Rp2,425,000</td><td class="up">+Rp2,000</td></tr>');
+  rows.push('<tr><td>Antam 回購 1/1（Rp/克）</td><td><b>Rp2,143,000</b></td><td>Rp2,139,000</td><td>價差 Rp284,000</td></tr>');
+  rows.push('<tr><td>銅 Cash − 3M（US$/噸）</td><td><b>+180</b></td><td>−31.50</td><td>Cash 貴＝現貨搶貨，約 Rp3,325,680（3.33 條）</td></tr>');
+  rows.push('<tr><td>鋁 Cash − 3M（US$/噸）</td><td><b>+19.50</b></td><td>+6</td><td>約 Rp360,282（0.36 條）</td></tr>');
   document.getElementById("tableBody").innerHTML = rows.join("");
 
   /* ---------- echarts ---------- */
@@ -436,8 +436,8 @@
     if (!hasEcharts) return;
     var c = colors();
     var data = [
-      {name:"銅 Cash − 3M", value:-31.5, note:"三個月期比現貨貴 US$31.50/噸，正常正價差，近月不缺貨；洋山溢價紀錄 US$550 顯示中國現貨仍緊。"},
-      {name:"鋁 Cash − 3M", value:6, note:"現貨比三個月期貴 US$6/噸，約 Rp110,934（0.11 條）/噸，由逾 US$400 崩跌至幾乎貼平，擠倉解除，報價仍先確認 Cash 還是 3M。"}
+      {name:"銅 Cash − 3M", value:180, note:"現貨比三個月期貴 US$180/噸，約 Rp3,325,680（3.33 條）/噸，美國關稅使現貨被搶，由昨日的 -US$31.50 翻正，報價先確認 Cash 還是 3M。"},
+      {name:"鋁 Cash − 3M", value:19.5, note:"現貨比三個月期貴 US$19.50/噸，約 Rp360,282（0.36 條）/噸，溢價由逾 US$400 崩落後小幅回升。"}
     ];
     var opt = base(c);
     opt.grid.top = 30;
@@ -471,13 +471,13 @@
       isGold ? "印尼本地金價（Rp／克）" : "美元兌印尼盾（Rp）";
     if (!hasEcharts) return;
     var data = isGold ? [
-      {name:"Antam 回購", value:2113000, note:"賣回給 Antam Rp2,113,000/克（12/31 跌 Rp7,000）。"},
-      {name:"Antam 金條", value:2412000, note:"Rp2,412,000/克；與回購價差 Rp299,000/克。"},
-      {name:"Antam 前一日", value:2414000, note:"12/30 Rp2,414,000/克，buyback Rp2,120,000/克。"}
+      {name:"Antam 回購", value:2143000, note:"賣回給 Antam Rp2,143,000/克（1/1 漲 Rp4,000）。"},
+      {name:"Antam 金條", value:2427000, note:"Rp2,427,000/克；與回購價差 Rp284,000/克。"},
+      {name:"Antam 前一日", value:2425000, note:"12/31 下午 Rp2,425,000/克，buyback Rp2,139,000/克。"}
     ] : [
-      {name:"即期匯率", value:18489, note:"12/30 收 Rp18,489/美元；盾貶對賣美元有利、用盾買美元不利。"},
-      {name:"JISDOR 12/30", value:18495, note:"央行參考匯率 12/30 Rp18,495，連三日歷史最弱，今天的值下午公布。"},
-      {name:"離岸 NDF 今早", value:18515, note:"12/31 清晨離岸 NDF Rp18,515，遠期報價非銀行交易價，以銀行即時報價為準。"}
+      {name:"即期匯率", value:18476, note:"12/31 收 Rp18,476/美元；盾貶對賣美元有利、用盾買美元不利。"},
+      {name:"JISDOR 12/31", value:18491, note:"央行參考匯率 12/31 Rp18,491，1/1 假日無新值。"},
+      {name:"BI 賣出匯率", value:18587, note:"央行交易賣出匯率 12/31 約 Rp18,587/美元，以銀行即時報價為準。"}
     ];
     var opt = base(c);
     opt.grid.top = 34;
